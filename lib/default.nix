@@ -786,6 +786,12 @@ in rec {
                 lib.filterAttrs (_: x: x.system == system) (inputs.self.systemConfigs or { })
               )
             ))
+            # add home-manager closures to checks
+            (withPrefix "user-" (
+              lib.mapAttrs (_: x: x.activationPackage) (
+                (inputs.self.legacyPackages.${system}.homeConfigurations or { })
+              )
+            ))
             # load checks from the /checks folder. Those take precedence over the others.
             (filterPlatforms system (
               optionalPathAttrs (src + "/checks") (
