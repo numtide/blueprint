@@ -17,6 +17,7 @@ Here's a rundown of the options for your folders and default files, followed by 
 * `modules/` for NixOS and other modules.
 * `packages/` for packages.
 * `templates/` for flake templates.
+* `users/` for home configurations.
 
 
 ## File arguments
@@ -284,7 +285,7 @@ Flake outputs:
 
 > Depending on the system type returned, the flake outputs will be the same as detailed for NixOS, Darwin or System Manager above. But in general the value will lie in `<type in camel-case>Configurations.<hostname>`.
 
-## `hosts/<hostname>/users/(<username>.nix|<username>/home-configuration.nix)`
+## `hosts/<hostname>/users/(<username>.nix|<username>/home-configuration.nix)` and `/users/<username>/home-configuration.nix`
 
 Defines a configuration for a Home Manager user. Users can either be defined as a nix file or directory containing a `home-configuration.nix` file.
 
