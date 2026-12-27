@@ -49,7 +49,7 @@ in rec {
                 overlays = nixpkgs.overlays or [ ];
               };
         in
-        lib.makeScope lib.callPackageWith (_: {
+        lib.makeScope lib.callPackageWith (_: pkgs // {
           inherit
             inputs
             perSystem
@@ -573,7 +573,7 @@ in rec {
         pkgs:
         let
           system = pkgs.stdenv.hostPlatform.system;
-          scope = lib.makeScope lib.callPackageWith (self: {
+          scope = lib.makeScope lib.callPackageWith (self: pkgs // {
             inherit
               inputs
               flake
