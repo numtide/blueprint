@@ -169,6 +169,7 @@ in rec {
 
   mkBlueprint' =
     {
+      config ? { },
       inputs,
       nixpkgs,
       flake,
@@ -274,7 +275,7 @@ in rec {
               home-manager.useUserPackages = lib.mkDefault true;
             };
         in
-        lib.optional (builtins.hasAttr hostname homesNested) module;
+        lib.optional ((config.enableHMHostIntegration or true) && builtins.hasAttr hostname homesNested) module;
 
       # Attribute set mapping hostname (defined in hosts/) to a set of home
       # configurations (modules) for that host. If a host has no home
@@ -450,7 +451,7 @@ in rec {
                 modules = [
                   perSystemSMModule
                   path
-                ];
+                ] ++ mkHomeUsersModule hostName home-manager.nixosModules.default;
                 extraSpecialArgs = specialArgs // {
                   inherit hostName;
                 };
@@ -808,6 +809,8 @@ in rec {
       nixpkgs ? {
         config = { };
       },
+      # Blueprint-specific options
+      config ? { },
       # The systems to generate the flake for
       systems ? inputs.systems or bpInputs.systems,
     }:
@@ -815,7 +818,7 @@ in rec {
       inputs = bpInputs // inputs;
       flake = inputs.self;
 
-      inherit nixpkgs;
+      inherit config nixpkgs;
 
       src =
         if prefix == null then

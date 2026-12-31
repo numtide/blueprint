@@ -6,6 +6,7 @@ In this section we describe the blueprint configuration options:
 * **systems**: Defines which systems the project should be used and deployed on.
 * **nixpkgs.config**: If set, Blueprint will create a new instance of nixpkgs for each system.
 * **nixpkgs.overlays**: If set, blueprint will create a new instance of nixpkgs for each system.
+* **config**: This lets you configure Blueprint-specific functionality.
 
 These are available by changing the `flake.nix` output invocation with additional parameters.
 
@@ -91,6 +92,23 @@ Here's an example that creates a couple of overlays; the first ("otherflake") re
         git = final.gitMinimal;
       })
     ];
+  };
+}
+```
+
+## config.enableHMHostIntegration
+
+> NOTE: If you prefer to apply home-manager configuration in standalone mode (i.e. `home-manager switch --flake .#user@host`) then set this to false.
+
+If set (default `true`), Blueprint automatically imports Home Manager and passes discovered users to the host configuration.
+
+Set it to `false` to disable automatic integration:
+
+```nix
+{
+  outputs = inputs: inputs.blueprint {
+    inherit inputs;
+    config.enableHMHostIntegration = false;
   };
 }
 ```

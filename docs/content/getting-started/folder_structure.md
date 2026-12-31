@@ -310,11 +310,12 @@ Additional values passed:
 
 > **Tip:** The simplest way to have a common/shared user configuration between multiple systems is to create a module at `modules/home/<name>.nix` ([docs](#modulestypenamenamenix)), and import that module from `inputs.self.homeModules.<name>` for each user that should inherit it. This pattern makes it easy to apply system-specific customizations on top of a shared, generic configuration. An example of this setup is shown in the following template: `templates/nixos-and-darwin-shared-homes`.
 
-#### NixOS and nix-darwin
+#### Host integration
 
-If `home-manager` is an input to the flake, each host with any users defined will have the appropriate home-manager module imported and each user created automatically.
+By default, if `home-manager` is an input to the flake, each host with any users defined will have the appropriate home-manager module imported and each user created automatically.
+y. Set [`config.enableHMHostIntegration`](configuration.md#configenablehmhostintegration) to `false` to disable automatic integration.
 
-The options `home-manager.useGlobalPkgs` and `home-manager.useUserPkgs` will default to true.
+The options `home-manager.useGlobalPkgs` and `home-manager.useUserPackages` default to `true` when integrated through Blueprint.
 
 #### Standalone configurations
 
