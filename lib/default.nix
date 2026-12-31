@@ -451,7 +451,7 @@ in rec {
                   perSystemSMModule
                   path
                 ];
-                extraSpecialArgs = specialArgs // {
+                specialArgs = specialArgs // {
                   inherit hostName;
                 };
               };
