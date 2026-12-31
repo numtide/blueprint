@@ -201,21 +201,20 @@ in rec {
       };
 
       perSystemModule =
-        { config, lib, ... }:
+        { config, ... }:
+        let
+          inherit (config.nixpkgs) hostPlatform;
+          # Support both the old str-based platform and the new attrset format
+          system = if builtins.isString hostPlatform then hostPlatform else hostPlatform.system;
+        in
         {
-          imports = [ (perSystemArgsModule config.nixpkgs.hostPlatform.system) ];
+          imports = [ (perSystemArgsModule system) ];
         };
 
       perSystemHMModule =
         { osConfig, ... }:
         {
           imports = [ (perSystemArgsModule osConfig.nixpkgs.hostPlatform.system) ];
-        };
-
-      perSystemSMModule =
-        { config, lib, ... }:
-        {
-          imports = [ (perSystemArgsModule config.nixpkgs.hostPlatform) ];
         };
 
       # Share the per-system pkgs blueprint already instantiated (with the
@@ -449,7 +448,7 @@ in rec {
               value = system-manager.lib.makeSystemConfig {
                 modules = [
                   nixpkgsConfigModule
-                  perSystemSMModule
+                  perSystemModule
                   path
                 ];
                 specialArgs = specialArgs // {
